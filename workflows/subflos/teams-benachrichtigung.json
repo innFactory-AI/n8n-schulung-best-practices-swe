@@ -1,0 +1,290 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "channel"
+            },
+            {
+              "name": "content"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "18c2aeb3-b437-46e0-a311-9b9d9912791c",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.channel }}",
+                    "rightValue": "allgemein",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "a1fe9d6c-fec7-4f79-9fc8-f8d4bcf5285e"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "e9b22cd7-15af-452a-aef3-ecdbdbceef02",
+                    "leftValue": "={{ $json.channel }}",
+                    "rightValue": "teamIntern",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "a33ed319-dc0b-4edd-9d5d-0b20b04e9450",
+                    "leftValue": "={{ $json.channel }}",
+                    "rightValue": "kunden",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "d18a58dc-2221-4523-a03a-b907fd8b3196",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "resource": "channelMessage",
+        "teamId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "channelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftTeams",
+      "typeVersion": 2,
+      "position": [
+        544,
+        -160
+      ],
+      "id": "08672b5d-e7b7-4c9f-a608-c8b2ba743d75",
+      "name": "Create message",
+      "webhookId": "e13a9c06-4ff7-4845-acf3-04de442bf118",
+      "notesInFlow": true,
+      "credentials": {
+        "microsoftTeamsOAuth2Api": {
+          "id": "OknyxYL14oJT9Ogn",
+          "name": "innFactory AI Agent"
+        }
+      },
+      "notes": "Channel: Allgemein"
+    },
+    {
+      "parameters": {
+        "resource": "channelMessage",
+        "teamId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "channelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftTeams",
+      "typeVersion": 2,
+      "position": [
+        544,
+        32
+      ],
+      "id": "59f53ae5-0108-4590-b3d9-69c8f7f40748",
+      "name": "Create message1",
+      "webhookId": "e13a9c06-4ff7-4845-acf3-04de442bf118",
+      "notesInFlow": true,
+      "credentials": {
+        "microsoftTeamsOAuth2Api": {
+          "id": "OknyxYL14oJT9Ogn",
+          "name": "innFactory AI Agent"
+        }
+      },
+      "notes": "Channel: Intern"
+    },
+    {
+      "parameters": {
+        "resource": "channelMessage",
+        "teamId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "channelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftTeams",
+      "typeVersion": 2,
+      "position": [
+        544,
+        208
+      ],
+      "id": "bffc9db9-0457-4a1c-a7b4-8c2a320a20fa",
+      "name": "Create message2",
+      "webhookId": "e13a9c06-4ff7-4845-acf3-04de442bf118",
+      "notesInFlow": true,
+      "credentials": {
+        "microsoftTeamsOAuth2Api": {
+          "id": "OknyxYL14oJT9Ogn",
+          "name": "innFactory AI Agent"
+        }
+      },
+      "notes": "Channel: Kunden"
+    },
+    {
+      "parameters": {
+        "resource": "chatMessage",
+        "chatId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftTeams",
+      "typeVersion": 2,
+      "position": [
+        544,
+        384
+      ],
+      "id": "6b044e65-2b3b-4150-8d14-a8cc72412d4f",
+      "name": "Create chat message",
+      "webhookId": "9024295c-5040-41eb-927e-7f5001a2839f",
+      "notesInFlow": true,
+      "credentials": {
+        "microsoftTeamsOAuth2Api": {
+          "id": "OknyxYL14oJT9Ogn",
+          "name": "innFactory AI Agent"
+        }
+      },
+      "notes": "Fallback: Direkte Nachricht an Flow ersteller"
+    }
+  ],
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Create message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create message1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create message2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create chat message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c1c8469986f58ebd924f14ba9d906e06945522498f80983b80a6b52d2f49689f"
+  }
+}
