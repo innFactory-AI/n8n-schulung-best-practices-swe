@@ -4,4 +4,4 @@ In diesem Repository befinden sich alle begleitenden Beispiele und Informationen
 
 ## Workflows
 
-- [Benachrichtigungen](./workflows/subflos/)
+- [Benachrichtigungen](./workflows/subflows/)
